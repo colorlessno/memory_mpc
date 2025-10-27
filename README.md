@@ -1,42 +1,43 @@
-# Memory MCP Server
+# メモリー MCP サーバー
 
-A Model Context Protocol (MCP) server that provides persistent memory storage and retrieval capabilities for AI assistants. This server allows AI models to store, retrieve, search, and manage memories across sessions.
+AI アシスタント向けに、永続的なメモリの保存・取得機能を提供する Model Context Protocol (MCP) サーバーです。  
+このサーバーにより、AI モデルはセッションをまたいでメモリを保存・取得・検索・管理できます。
 
-## Features
+## 特長
 
-- **Persistent Storage**: Store memories that persist across sessions
-- **Metadata Support**: Add tags, categories, and custom metadata to memories
-- **Search Capabilities**: Search through memories by content or metadata
-- **Filtering**: Filter memories by category or tags
-- **Resource Access**: Access all memories as MCP resources
-- **File-based Storage**: Simple JSON file storage for easy backup and inspection
+- **永続ストレージ**：セッションを越えて保持されるメモリを保存
+- **メタデータ対応**：メモリにタグ・カテゴリ・カスタムメタデータを付与
+- **検索機能**：内容やメタデータでメモリを検索
+- **フィルタリング**：カテゴリやタグでメモリを絞り込み
+- **リソースアクセス**：すべてのメモリを MCP リソースとして参照可能
+- **ファイルベース保存**：バックアップや目視確認が容易なシンプルな JSON ファイル保存
 
-## Installation
+## インストール
 
 ```bash
 npm install
 npm run build
 ```
 
-## Usage
+## 使い方
 
-### Running the Server
+### サーバーの起動
 
 ```bash
 npm start
 ```
 
-Or for development with auto-rebuild:
+自動ビルド付きの開発用:
 
 ```bash
 npm run watch
 ```
 
-### Configuration with Claude Desktop
+### Claude Desktop での設定
 
-Add this configuration to your Claude Desktop config file:
+Claude Desktop の設定ファイルに以下を追加します。
 
-**MacOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`  
 **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 
 ```json
@@ -50,11 +51,11 @@ Add this configuration to your Claude Desktop config file:
 }
 ```
 
-## Available Tools
+## 利用可能なツール
 
 ### store_memory
 
-Store a memory with a key and value.
+キーと値でメモリを保存します。
 
 ```typescript
 {
@@ -69,7 +70,7 @@ Store a memory with a key and value.
 
 ### retrieve_memory
 
-Retrieve a stored memory by its key.
+キーを指定して保存済みメモリを取得します。
 
 ```typescript
 {
@@ -79,7 +80,7 @@ Retrieve a stored memory by its key.
 
 ### delete_memory
 
-Delete a stored memory by its key.
+キーを指定して保存済みメモリを削除します。
 
 ```typescript
 {
@@ -89,18 +90,18 @@ Delete a stored memory by its key.
 
 ### list_memories
 
-List all stored memories with optional filtering.
+保存済みメモリを一覧表示します（フィルターは任意）。
 
 ```typescript
 {
-  "category": "preferences",  // optional
-  "tag": "ui"                  // optional
+  "category": "preferences",  // 任意
+  "tag": "ui"                  // 任意
 }
 ```
 
 ### search_memories
 
-Search memories by content or metadata.
+内容またはメタデータでメモリを検索します。
 
 ```typescript
 {
@@ -110,7 +111,7 @@ Search memories by content or metadata.
 
 ### clear_all_memories
 
-Delete all stored memories (use with caution).
+すべてのメモリを削除します（使用は慎重に）。
 
 ```typescript
 {
@@ -118,9 +119,9 @@ Delete all stored memories (use with caution).
 }
 ```
 
-## Memory Structure
+## メモリ構造
 
-Each memory has the following structure:
+各メモリは次の構造を持ちます。
 
 ```typescript
 {
@@ -129,23 +130,24 @@ Each memory has the following structure:
   "metadata": {
     "tags": ["tag1", "tag2"],
     "category": "category_name",
-    // ... any custom fields
+    // ... 任意のカスタムフィールド
   },
   "createdAt": "2024-01-01T00:00:00.000Z",
   "updatedAt": "2024-01-01T00:00:00.000Z"
 }
 ```
 
-## Storage
+## ストレージ
 
-Memories are stored as JSON files in the `memory-data/` directory. Each memory is stored in a separate file named `{sanitized_key}.json`.
+メモリは `memory-data/` ディレクトリ内の JSON ファイルとして保存されます。  
+各メモリは `{sanitized_key}.json` という個別ファイルに保存されます。
 
-## Example Usage
+## 使用例
 
-### Storing User Preferences
+### ユーザー設定の保存
 
 ```typescript
-// Store a preference
+// 設定を保存
 store_memory({
   key: "color_scheme",
   value: "dark",
@@ -155,14 +157,14 @@ store_memory({
   }
 })
 
-// Retrieve it later
+// 後で取得
 retrieve_memory({ key: "color_scheme" })
 ```
 
-### Storing Conversation Context
+### 会話コンテキストの保存
 
 ```typescript
-// Store important context
+// 重要なコンテキストを保存
 store_memory({
   key: "project_tech_stack",
   value: "React, TypeScript, Node.js, PostgreSQL",
@@ -172,52 +174,52 @@ store_memory({
   }
 })
 
-// Search for technical information
+// 技術情報を検索
 search_memories({ query: "technical" })
 ```
 
-### Organizing Memories
+### メモリの整理
 
 ```typescript
-// List all preferences
+// preferences カテゴリの一覧
 list_memories({ category: "preferences" })
 
-// List all UI-related memories
+// UI 関連のメモリ一覧
 list_memories({ tag: "ui" })
 ```
 
-## Development
+## 開発
 
-### Project Structure
+### プロジェクト構成
 
 ```
 memory-mcp-server/
 ├── src/
-│   ├── index.ts          # Main server implementation
-│   └── memory-store.ts   # Memory storage logic
-├── dist/                 # Compiled JavaScript (generated)
-├── memory-data/          # Stored memories (generated)
+│   ├── index.ts          # サーバー本体
+│   └── memory-store.ts   # メモリ保存ロジック
+├── dist/                 # コンパイル済み JavaScript（自動生成）
+├── memory-data/          # 保存データ（自動生成）
 ├── package.json
 ├── tsconfig.json
 └── README.md
 ```
 
-### Building
+### ビルド
 
 ```bash
 npm run build
 ```
 
-### Development Mode
+### 開発モード
 
 ```bash
 npm run dev
 ```
 
-## License
+## ライセンス
 
 MIT
 
-## Contributing
+## コントリビュート
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+歓迎します！Pull Request を送ってください。
