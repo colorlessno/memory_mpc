@@ -1,0 +1,7 @@
+src/
+tsconfig.json
+*.md
+.git
+.gitignore
+memory-data/
+claude_desktop_config.example.json

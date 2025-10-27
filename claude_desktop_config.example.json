@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "node",
+      "args": ["/absolute/path/to/memory-mcp-server/dist/index.js"]
+    }
+  }
+}
